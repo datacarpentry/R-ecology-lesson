@@ -57,7 +57,13 @@ library(ratdat)
 
 The `ratdat` package contains data from the [Portal Project](https://github.com/weecology/PortalData), which is a long-term dataset from Portal, Arizona, in the Chihuahuan desert. 
 
-We will be using a dataset called `complete_old`, which contains older years of survey data. Let's try to learn a little bit about the data. We can use a `?` in front of the name of the dataset, which will bring up the help page for the data.
+We will be using a dataset called `complete_old`, which contains older years of survey data. Load it into your workspace so you can see it in the Environment pane in RStudio.
+
+```{r load-complete-old}
+data(complete_old)
+```
+
+Let's try to learn a little bit about the data. We can use a `?` in front of the name of the dataset, which will bring up the help page for the data.
 
 ```{r data-help}
 ?complete_old
