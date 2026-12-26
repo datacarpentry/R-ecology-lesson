@@ -436,6 +436,19 @@ In general, it is a good practice to leave your categorical data as a **characte
 1. Another function requires you to use a factor
 2. You are plotting categorical data and want to control the ordering of categories in the plot
 
+For example, suppose you want the habitats in a plot to follow a route from
+upland to lowland. Set the levels in that order before counting the observations:
+
+```{r factor-plot-order}
+habitat <- c("valley", "ridge", "valley", "slope", "ridge")
+habitat <- factor(habitat, levels = c("ridge", "slope", "valley"))
+barplot(table(habitat), xlab = "Habitat", ylab = "Observations")
+```
+
+`table()` keeps the factor levels in the specified order, so the bars appear
+from ridge to valley. Without the `levels` argument, `factor()` would sort the
+labels alphabetically.
+
 Since factors can behave differently from character vectors, it is always a good idea to check what type of data you're working with. You might use a new function for the first time and be confused by the results, only to realize later that it produced a factor as an output, when you thought it was a character vector.
 
 It is fairly straightforward to convert a factor to a character vector:
