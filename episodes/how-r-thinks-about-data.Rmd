@@ -79,11 +79,18 @@ Generally, it's good practice to start with the required arguments, like the dat
 
 To learn more about a function, you can type a `?` in front of the name of the function, which will bring up the official documentation for that function:
 
-```{r, head-help}
-?head
+```{r, sample-help}
+?sample
 ```
 
-Function documentation is written by the authors of the functions, so they can vary pretty widely in their style and readability. The first section, **Description**, gives you a concise description of what the function does, but it may not always be enough. The **Arguments** section defines all the arguments for the function and is usually worth reading thoroughly. Finally, the **Examples** section at the end will often have some helpful examples that you can run to get a sense of what the function is doing.
+The top of the help page shows that `sample()` comes from the **base** package.
+Use the sections below to answer different questions:
+
+- **Description** explains what the function does. `sample()` draws a random sample.
+- **Usage** shows how to call it and lists defaults such as `replace = FALSE`.
+- **Arguments** explains each input. For example, `size` is how many items to draw.
+- **Value** describes what comes back. `sample()` returns a vector of the requested size.
+- **Examples** contains calls you can copy into the console to see how the function behaves.
 
 Another great source of information is **package vignettes**. Many packages have vignettes, which are like tutorials that introduce the package, specific functions, or general methods. You can run `vignette(package = "package_name")` to see a list of vignettes in that package. Once you have a name, you can run `vignette("vignette_name", "package_name")` to view that vignette. You can also use a web browser to go to `https://cran.r-project.org/web/packages/package_name/vignettes/` where you will find a list of links to each vignette. Some packages will have their own websites, which often have nicely formatted vignettes and tutorials.
 
