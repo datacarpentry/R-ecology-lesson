@@ -266,6 +266,48 @@ surveys_sub <- surveys %>%
 
 A good approach is to build a pipeline step by step prior to assignment. You add functions to the pipeline as you go, with the results printing in the console for you to view. Once you're satisfied with your final result, go back and add the assignment arrow statement at the start. This approach is very interactive, allowing you to see the results of each step as you build the pipeline, and produces nicely readable code.
 
+:::::::::::::::::::::::::::::::::::::::::: callout
+
+## The `magrittr` pipe (`%>%`) and the base R pipe (`|>`)
+
+This lesson uses the `%>%` pipe operator provided by the `magrittr` package (loaded automatically with `tidyverse`). Starting with R 4.1.0, R also includes a built-in native pipe operator written as `|>`.
+
+For the pipelines in this lesson, `%>%` and `|>` behave identically, and `|>` works without loading any extra packages:
+
+```r
+surveys |>
+  select(-day) |>
+  filter(month >= 7)
+```
+
+When reading other people's R code, you may encounter both pipes. Two practical differences to be aware of are that the base R pipe requires parentheses on function calls (`x |> mean()`, not `x |> mean`), and when piping into an argument other than the first, the base R pipe uses `_` as its placeholder (available since R 4.2.0) whereas `%>%` uses `.`.
+
+In RStudio, the <kbd>Shift+Cmd+M</kbd> (Mac) / <kbd>Shift+Ctrl+M</kbd> (Windows/Linux) shortcut inserts either `%>%` or `|>` depending on your settings. You can switch between them under **Tools → Global Options → Code** by toggling **Use native pipe operator, |>**. For a detailed comparison, see the [tidyverse style guide on pipes](https://style.tidyverse.org/pipes.html), the [tidyverse blog post comparing `|>` and `%>%`](https://www.tidyverse.org/blog/2023/04/base-vs-magrittr-pipe/), and [R for Data Science (2e)](https://r4ds.hadley.nz/data-transform.html#sec-the-pipe).
+
+::::::::::::::::::::::::::::::::::::::::::
+
+:::::::::::::::::::::::::::::::::::::::::: callout
+
+## Visualizing pipelines with Tidy Data Tutor
+
+If you want to see how each step in a `dplyr` pipeline transforms a table, you can explore the built-in examples on [Tidy Data Tutor](https://tidydatatutor.com/) or paste a small self-contained snippet that defines an in-memory `tibble` (since Tidy Data Tutor does not have access to local CSV files on your computer):
+
+```r
+library(tidyverse)
+
+mini_surveys <- tibble(
+  month = c(1, 7, 8, 12),
+  day = c(10, 15, 22, 3),
+  species_id = c("DM", "DO", "NL", "DM")
+)
+
+mini_surveys %>%
+  select(-day) %>%
+  filter(month >= 7)
+```
+
+::::::::::::::::::::::::::::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::: challenge
 
 ## Challenge 2: Using pipes
