@@ -10,6 +10,25 @@ In a two half-day format, you could probably complete the "Intro to R and RStudi
 
 We do not recommend splitting the workshop into episodes 1 and 2 on the first half-day and 3 and 4 on the second half-day, as we have found this leaves excess time on the first day and requires rushing or skipping content on the second day.
 
+## Lesson Design: Why `ggplot2` Comes First
+
+Unlike the original version of this lesson, the redesigned curriculum introduces data visualization with `ggplot2` in Episode 2 before covering R data types and data structures in Episode 3. Putting plotting early gives learners an immediate, tangible payoff—building publication-quality figures within the first couple of hours—while organically introducing R function calls, arguments, and error/warning messages in a motivating context. Remind learners who feel curious about the underlying data objects that Episodes 3 and 4 will unpack how R stores and manipulates those tables.
+
+## Preparing Learners for `tidyverse` vs. Base R
+
+Learners who have prior exposure to R often arrive familiar with base R idioms such as `$` indexing, square-bracket subsetting (`df[1:10, 2]`), `read.csv()`, or `plot()`. It helps to acknowledge early that R has multiple ecosystems and that this lesson combines a small set of core base R tools (`str()`, `summary()`, `mean()`, `$`) with `tidyverse` packages (`ggplot2`, `readr`, `dplyr`, `tidyr`) for consistency and readability. Episode 4 includes a **`tidyverse` vs. base R** callout that you can point learners to if questions come up earlier in the workshop.
+
+## Explaining `library(tidyverse)` Output and `class(complete_old)`
+
+Two console outputs frequently prompt questions from novices:
+
+- **Attaching packages and conflicts (`library(tidyverse)`)**: When learners load `tidyverse`, R prints a list of attached core packages followed by a `Conflicts` section (for example, `dplyr::filter() masks stats::filter()`). Reassure learners that this message is informational—not an error or warning—and simply reports that `dplyr`'s `filter()` and `lag()` take precedence over the base `stats` functions of the same name. Briefly note that you can always call a specific package's function explicitly with `package::function()` (such as `stats::filter()`), without diving deeply into namespaces.
+- **Multiple classes from `class(complete_old)` and `class(surveys)`**: In Episode 3, `complete_old` comes from the `ratdat` package as a tibble, so `class(complete_old)` prints `"tbl_df"`, `"tbl"`, and `"data.frame"`. In Episode 4, `read_csv()` returns a specialized tibble whose `class(surveys)` also includes `"spec_tbl_df"` (`"spec_tbl_df"`, `"tbl_df"`, `"tbl"`, `"data.frame"`). Explain briefly that a tibble is a `tidyverse` enhancement of a standard `data.frame`—so it works everywhere a `data.frame` is expected, while offering cleaner console printing and informative column-type summaries—without getting bogged down in S3 class inheritance.
+
+## Checking the RStudio Pipe Shortcut (`%>%` vs. `|>`)
+
+RStudio's keyboard shortcut (<kbd>Shift+Cmd+M</kbd> on macOS, <kbd>Shift+Ctrl+M</kbd> on Windows/Linux) can be configured to insert either the `magrittr` pipe (`%>%`) used throughout Episode 4 or the base R native pipe (`|>`, introduced in R 4.1.0). Before teaching Episode 4, check your own setting under **Tools → Global Options → Code → Use native pipe operator, |>**, and let learners know about the toggle in case their shortcut inserts `|>` instead of `%>%`. Episode 4 includes a callout comparing both pipes for learners who encounter `|>` in other codebases.
+
 **Instructor Notes below this line were written for
 [the original Data Carpentry lesson](https://datacarpentry.org/R-ecology-lesson),
 and may not be relevant to this redesigned version.**
